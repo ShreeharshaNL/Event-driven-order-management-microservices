@@ -3,17 +3,12 @@
 :root {
     --color-canvas: #f6f3ec;
     --color-surface: #efebe1;
-    --color-surface-strong: #e5dfd2;
     --color-ink: #141312;
     --color-body: #4c4842;
-    --color-muted: #6e6a62;
+    --color-muted: #78746c;
     --color-line: #ded8ca;
-    --color-line-strong: #c2baa8;
     --color-accent: #1c5b48;
     --color-accent-deep: #15463a;
-    --color-accent-soft: #e4ede7;
-    --color-warning: #8a5008;
-    --color-error: #a5331f;
 }
 
 body {
@@ -31,61 +26,36 @@ body {
     font-family: 'JetBrains Mono', monospace;
 }
 
-/* Havenline Hairline Borders */
-.border-line {
-    border-color: var(--color-line);
-}
-.border-line-strong {
-    border-color: var(--color-line-strong);
-}
-
-/* Havenline Card & Elevation */
+/* Card */
 .card-havenline {
     background-color: #ffffff;
     border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border-radius: 16px;
     box-shadow: 0 1px 3px rgba(20, 19, 18, 0.04);
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .card-havenline:hover {
-    border-color: var(--color-line-strong);
-    box-shadow: 0 4px 12px rgba(20, 19, 18, 0.06);
-    transform: translateY(-1px);
+    border-color: #c2baa8;
+    box-shadow: 0 8px 24px rgba(20, 19, 18, 0.06);
 }
 
-/* Primary Button (Cypress Green) */
-.btn-accent {
+/* Primary Button */
+.btn-havenline-accent {
     background-color: var(--color-accent);
     color: #ffffff;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: 9999px;
+    font-weight: 700;
+    padding: 12px 28px;
     transition: all 0.15s ease;
+    box-shadow: 0 2px 8px rgba(28, 91, 72, 0.25);
 }
-.btn-accent:hover {
+.btn-havenline-accent:hover {
     background-color: var(--color-accent-deep);
+    transform: translateY(-1px);
 }
-.btn-accent:active {
+.btn-havenline-accent:active {
     transform: scale(0.98);
-}
-
-/* Tactile Tag */
-.tag-havenline {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 5px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-    color: var(--color-body);
-}
-
-.tag-accent {
-    background-color: var(--color-accent-soft);
-    border: 1px solid rgba(28, 91, 72, 0.25);
-    color: var(--color-accent);
 }
 
 /* Custom Scrollbar */
@@ -97,9 +67,9 @@ body {
     background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-    background: var(--color-line-strong);
+    background: #ded8ca;
     border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-muted);
+    background: #c2baa8;
 }
