@@ -1,35 +1,110 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-    --bg-main: #09090b;
-    --border-color: rgba(255, 255, 255, 0.08);
+    --bg-dark: #060d19;
+    --surface-card: #0c1527;
+    --surface-elevated: #111e38;
+    --cyan-glow: #00f0ff;
+    --sky-accent: #38bdf8;
+    --border-cyan: rgba(56, 189, 248, 0.2);
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-main);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-dark);
+    background-image: 
+        radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 100% 30%, rgba(14, 165, 233, 0.10) 0%, transparent 40%),
+        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
 }
 
 .font-mono {
     font-family: 'JetBrains Mono', monospace;
 }
 
-.bg-dot-pattern {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-    background-size: 24px 24px;
+/* 21st.dev Spotlight Card */
+.spotlight-card {
+    position: relative;
+    background: #0c1527;
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.spotlight-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(0, 240, 255, 0.14), transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+.spotlight-card:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+/* 21st.dev Shine Border effect */
+.shine-border {
+    position: relative;
+    border: 1px solid transparent;
+    border-radius: 0.85rem;
+    background: linear-gradient(#0c1527, #0c1527) padding-box,
+                linear-gradient(135deg, rgba(0, 240, 255, 0.85), rgba(14, 165, 233, 0.25), rgba(0, 240, 255, 0.85)) border-box;
+    box-shadow: 0 0 25px -5px rgba(0, 240, 255, 0.25);
+}
+
+/* 21st.dev Marquee animation */
+@keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 35s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
+}
+
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: transparent;
+    background: #060d19;
 }
 ::-webkit-scrollbar-thumb {
-    background: #27272a;
-    border-radius: 2px;
+    background: #1e293b;
+    border-radius: 3px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: #0284c7;
+}
+
+/* Pulse beacon */
+@keyframes beacon {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+.pulse-beacon {
+    animation: beacon 2s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
