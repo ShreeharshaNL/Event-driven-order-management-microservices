@@ -1,4 +1,4 @@
-// Havenline Logistics Dynamic Controller
+// Nexus Distributed Order Management Controller
 let inventory = [];
 let selectedItemId = null;
 let orderQuantity = 1;
@@ -19,7 +19,7 @@ async function fetchInventory() {
 function renderInventory() {
     const container = document.getElementById('catalogList');
     if (!inventory.length) {
-        container.innerHTML = `<div class="col-span-2 text-center py-8 font-mono text-sm text-[#78746c]">No inventory records in D1.</div>`;
+        container.innerHTML = `<div class="col-span-2 text-center py-8 font-mono text-sm text-[#78746c]">No inventory records found in D1.</div>`;
         return;
     }
 
@@ -42,7 +42,7 @@ function renderInventory() {
                 <p class="mt-2 text-xs text-[#78746c] font-mono">${item.specs || item.category}</p>
 
                 <div class="mt-4 pt-3 border-t border-[#ded8ca] flex items-center justify-between text-xs font-mono">
-                    <span class="text-[#78746c]">Bonded Stock:</span>
+                    <span class="text-[#78746c]">Available Stock:</span>
                     <span class="${item.stock > 0 ? 'text-[#1c5b48]' : 'text-red-600'} font-bold flex items-center">
                         <span class="h-2 w-2 rounded-full ${item.stock > 0 ? 'bg-[#1c5b48]' : 'bg-red-600'} mr-1.5"></span>
                         ${item.stock} Units
@@ -84,13 +84,13 @@ function updateSelectedPreview() {
     container.innerHTML = `
         <div class="flex items-center justify-between font-mono text-xs">
             <span class="font-bold text-[#1c5b48]">${item.sku}</span>
-            <span class="text-[#1c5b48] font-semibold">${item.stock} Available</span>
+            <span class="text-[#1c5b48] font-semibold">${item.stock} In Stock</span>
         </div>
         <div class="font-bold text-base text-[#141312] font-sans">${item.name}</div>
         <div class="text-xs text-[#78746c]">${item.specs || item.category}</div>
         <div class="pt-2 border-t border-[#ded8ca] flex justify-between text-xs text-[#4c4842] font-mono">
             <span>Unit Rate: $${Number(item.price).toLocaleString()}</span>
-            <span>Allocation: <strong>${orderQuantity}x</strong></span>
+            <span>Allocated: <strong>${orderQuantity}x</strong></span>
         </div>
     `;
 }
@@ -109,9 +109,9 @@ async function fetchOrders() {
 
 function renderOrders(orders) {
     const container = document.getElementById('ordersList');
-    document.getElementById('orderCountBadge').innerText = `${orders.length} Waybills`;
+    document.getElementById('orderCountBadge').innerText = `${orders.length} Orders Committed`;
     if (!orders.length) {
-        container.innerHTML = `<div class="text-[#78746c] text-center py-6 font-mono text-xs">No waybill records in D1.</div>`;
+        container.innerHTML = `<div class="text-[#78746c] text-center py-6 font-mono text-xs">No order records in D1.</div>`;
         return;
     }
 
@@ -162,13 +162,13 @@ document.getElementById('triggerOrderBtn').addEventListener('click', async () =>
     await new Promise(r => setTimeout(r, 350));
     document.getElementById('node1Status').innerText = "Committed";
     document.getElementById('node1Status').className = "text-xs font-mono text-[#1c5b48] font-bold";
-    trace.innerHTML += `<div>[15ms] Kafka Outbox: Event <strong>orders.created</strong> committed to Partition 0. Idempotency verified.</div>`;
+    trace.innerHTML += `<div>[15ms] Kafka Outbox: Event <strong>orders.created</strong> committed to Partition 0. Idempotency UUID verified.</div>`;
 
     // Stage 2
     document.getElementById('sagaNode2').className = "p-5 rounded-xl border-[#1c5b48] bg-white shadow-md space-y-2 transition-all";
-    document.getElementById('node2Status').innerText = "Allocating...";
+    document.getElementById('node2Status').innerText = "Reserving...";
     document.getElementById('node2Status').className = "text-xs font-mono text-[#1c5b48] font-bold animate-pulse";
-    trace.innerHTML += `<div>[45ms] InventoryConsumerGroup: Consuming orders.created &rarr; Acquiring warehouse locks...</div>`;
+    trace.innerHTML += `<div>[45ms] InventoryConsumerGroup: Consuming orders.created &rarr; Acquiring atomic inventory locks in D1...</div>`;
 
     try {
         const res = await fetch('/api/orders', {
@@ -194,16 +194,16 @@ document.getElementById('triggerOrderBtn').addEventListener('click', async () =>
             document.getElementById('sagaNode3').className = "p-5 rounded-xl border-[#1c5b48] bg-white shadow-md space-y-2 transition-all";
             document.getElementById('node3Status').innerText = "Settled";
             document.getElementById('node3Status').className = "text-xs font-mono text-[#1c5b48] font-bold";
-            trace.innerHTML += `<div>[120ms] PaymentConsumerGroup: Customs duty & hardware charge settled via Stripe idempotency hash.</div>`;
+            trace.innerHTML += `<div>[120ms] PaymentConsumerGroup: Transaction settled with stripe payment authorization hash.</div>`;
 
             // Stage 4
             await new Promise(r => setTimeout(r, 350));
             document.getElementById('sagaNode4').className = "p-5 rounded-xl border-[#1c5b48] bg-white shadow-md space-y-2 transition-all";
             document.getElementById('node4Status').innerText = "Dispatched";
             document.getElementById('node4Status').className = "text-xs font-mono text-[#1c5b48] font-bold";
-            trace.innerHTML += `<div class="text-[#1c5b48] font-bold">[165ms] NotificationService: Waybill ${data.orderNumber} dispatched. SAGA FULLY COMMITTED.</div>`;
+            trace.innerHTML += `<div class="text-[#1c5b48] font-bold">[165ms] NotificationService: Order ${data.orderNumber} dispatched. SAGA COMMITTED (Idempotent: 100%).</div>`;
 
-            badge.innerText = "WAYBILL DISPATCHED";
+            badge.innerText = "ORDER FULFILLED";
             badge.className = "px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca]";
         } else {
             // Rollback
@@ -212,7 +212,7 @@ document.getElementById('triggerOrderBtn').addEventListener('click', async () =>
             document.getElementById('node2Status').className = "text-xs font-mono text-red-600 font-bold";
 
             trace.innerHTML += `<div class="text-red-600 font-bold">[75ms] EXCEPTION: ${data.reason}</div>`;
-            trace.innerHTML += `<div class="text-red-500">[80ms] Compensating Transaction: Published STOCK_DEPLETED event &rarr; Rolled back order.</div>`;
+            trace.innerHTML += `<div class="text-red-500">[80ms] Compensating Transaction: Published INVENTORY_RELEASED & ORDER_CANCELLED to Kafka &rarr; Rolled back.</div>`;
 
             badge.innerText = "SAGA COMPENSATED (ROLLED BACK)";
             badge.className = "px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-red-50 text-red-700 border border-red-200";

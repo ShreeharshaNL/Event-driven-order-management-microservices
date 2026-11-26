@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Havenline // Event-Driven Hardware Freight & Order Microservices</title>
+    <title>Nexus // Event-Driven Order Management Microservices</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased text-[#141312] bg-[#f6f3ec] selection:bg-[#1c5b48]/20 selection:text-[#1c5b48]">
     
-    <!-- Top Navigation -->
+    <!-- Top Navigation (Havenline Minimalist Style) -->
     <header class="border-b border-[#ded8ca] bg-[#f6f3ec]/90 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <a href="/" class="flex items-center space-x-3 text-[#141312]">
                 <span class="h-8 w-8 rounded-lg border border-[#141312] bg-[#141312] text-[#f6f3ec] flex items-center justify-center font-bold text-sm tracking-tighter">
-                    HL
+                    NX
                 </span>
-                <span class="font-serif-display text-2xl font-bold tracking-tight">Havenline</span>
-                <span class="text-xs font-mono text-[#78746c] pl-1 hidden sm:inline">/ Freight Mesh</span>
+                <span class="font-serif-display text-2xl font-bold tracking-tight">Nexus</span>
+                <span class="text-xs font-mono text-[#78746c] pl-1 hidden sm:inline">/ Microservices Mesh</span>
             </a>
 
             <div class="flex items-center space-x-4">
                 <div class="hidden md:flex items-center space-x-2 text-xs font-mono text-[#4c4842]">
                     <span class="h-2 w-2 rounded-full bg-[#1c5b48]"></span>
-                    <span>Dispatch Status:</span>
+                    <span>Cluster Status:</span>
                     <strong class="text-[#1c5b48]">Kafka 7.5 Online</strong>
                 </div>
 
                 <a href="https://github.com/ShreeharshaNL/Event-driven-order-management-microservices" target="_blank" class="px-4 py-2 rounded-full border border-[#ded8ca] bg-white hover:border-[#c2baa8] text-xs font-mono text-[#141312] font-semibold transition shadow-sm">
-                    GitHub
+                    GitHub Repo
                 </a>
             </div>
         </div>
@@ -41,13 +41,13 @@
         <section class="space-y-8">
             <div class="space-y-4 max-w-4xl">
                 <span class="px-3.5 py-1 rounded-full text-xs font-bold font-mono tracking-wider bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca] uppercase">
-                    LANE 04 // ASHBURN DC11 &bull; CHOREOGRAPHED SAGA
+                    SPRING BOOT 3 &bull; APACHE KAFKA 7.5 KRAFT &bull; CHOREOGRAPHED SAGAS
                 </span>
                 <h1 class="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.06] tracking-tight text-[#141312]">
-                    Hardware freight & distributed orders <em class="italic text-[#1c5b48]">with automated dispatch.</em>
+                    Distributed order fulfillment <em class="italic text-[#1c5b48]">via event choreography.</em>
                 </h1>
                 <p class="text-xl text-[#4c4842] leading-relaxed max-w-2xl font-normal">
-                    Asynchronous microservices orchestrating enterprise compute across global datacenter lanes with cryptographically verified Saga rollbacks.
+                    Asynchronous microservices orchestrating enterprise compute procurement across distributed availability zones with non-blocking Kafka consumer groups, cryptographic idempotency keys, and automated Saga compensation rollbacks.
                 </p>
             </div>
 
@@ -69,7 +69,7 @@
 
                 <div>
                     <div class="text-4xl font-extrabold text-[#141312]">4</div>
-                    <div class="text-[11px] font-bold text-[#78746c] uppercase tracking-widest mt-1 font-mono">MICROSERVICES UP</div>
+                    <div class="text-[11px] font-bold text-[#78746c] uppercase tracking-widest mt-1 font-mono">SPRING BOOT MICROSERVICES</div>
                 </div>
             </div>
         </section>
@@ -78,14 +78,14 @@
         <section class="card-havenline p-8 sm:p-10 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ded8ca] pb-5">
                 <div>
-                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Dispatch & Customs Pipeline</h2>
+                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Distributed Saga Execution Flow</h2>
                     <p class="text-sm text-[#78746c] mt-1">Real-time non-blocking Kafka event handshakes across microservices.</p>
                 </div>
 
                 <div class="flex items-center space-x-4">
                     <label class="flex items-center space-x-2 cursor-pointer bg-[#efebe1] px-4 py-2 rounded-full border border-[#ded8ca]">
                         <input type="checkbox" id="chaosToggle" class="accent-[#1c5b48] cursor-pointer">
-                        <span class="text-xs font-mono text-[#4c4842] font-semibold">Simulate Partition Failure (Chaos)</span>
+                        <span class="text-xs font-mono text-[#4c4842] font-semibold">Simulate Payment Failure (Trigger Compensation)</span>
                     </label>
 
                     <span id="sagaStatusBadge" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca]">
@@ -98,46 +98,46 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div id="sagaNode1" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
                     <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 01 &bull; order-service</div>
-                    <div class="font-bold text-base text-[#141312]">Manifest Registered</div>
+                    <div class="font-bold text-base text-[#141312]">Order Submitted</div>
                     <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">orders.created</span></div>
                     <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node1Status">Ready</div>
                 </div>
 
                 <div id="sagaNode2" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
                     <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 02 &bull; inventory-service</div>
-                    <div class="font-bold text-base text-[#141312]">Warehouse Allocation</div>
+                    <div class="font-bold text-base text-[#141312]">Inventory Reserved</div>
                     <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">inventory.reserved</span></div>
                     <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node2Status">Ready</div>
                 </div>
 
                 <div id="sagaNode3" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
                     <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 03 &bull; payment-service</div>
-                    <div class="font-bold text-base text-[#141312]">Customs & Payment</div>
+                    <div class="font-bold text-base text-[#141312]">Payment Authorized</div>
                     <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">payments.settled</span></div>
                     <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node3Status">Ready</div>
                 </div>
 
                 <div id="sagaNode4" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
-                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 04 &bull; notification-svc</div>
-                    <div class="font-bold text-base text-[#141312]">Waybill Dispatched</div>
+                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 04 &bull; notification-service</div>
+                    <div class="font-bold text-base text-[#141312]">Order Dispatched</div>
                     <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">notifications.dispatched</span></div>
                     <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node4Status">Ready</div>
                 </div>
             </div>
 
             <div class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] font-mono text-xs text-[#4c4842] max-h-32 overflow-y-auto" id="sagaTraceContainer">
-                <div>[0ms] Select hardware cargo below and click "Authorize Freight Dispatch".</div>
+                <div>[0ms] Select hardware cargo below and click "Execute Distributed Order".</div>
             </div>
         </section>
 
-        <!-- Hardware Catalog & Dispatch Form (Zero Hardcoded Data) -->
+        <!-- Hardware Catalog & Order Form (Zero Hardcoded Data, Loaded from D1) -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             <!-- Left 7 cols: Available Hardware (Dynamic from /api/inventory) -->
             <div class="lg:col-span-7 space-y-6">
                 <div class="border-b border-[#ded8ca] pb-3">
-                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Bonded Hardware Cargo</h2>
-                    <p class="text-sm text-[#78746c] mt-1">Enterprise accelerators & servers allocated from Cloudflare D1 inventory.</p>
+                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Enterprise Compute Catalog</h2>
+                    <p class="text-sm text-[#78746c] mt-1">Enterprise accelerators, compute nodes, and fabric switches allocated from Cloudflare D1 inventory.</p>
                 </div>
 
                 <div id="catalogList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -145,11 +145,11 @@
                 </div>
             </div>
 
-            <!-- Right 5 cols: Dispatch Form Terminal -->
+            <!-- Right 5 cols: Order Placement Terminal -->
             <div class="lg:col-span-5 card-havenline p-6 sm:p-8 space-y-6 sticky top-28">
                 <div class="border-b border-[#ded8ca] pb-4">
-                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Dispatch Authorization Desk</h3>
-                    <p class="text-xs text-[#78746c] font-mono mt-1">Automated Kafka Outbox publication with cryptographic hash.</p>
+                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Order Placement & Orchestrator</h3>
+                    <p class="text-xs text-[#78746c] font-mono mt-1">Kafka Outbox event publication with cryptographic idempotency key.</p>
                 </div>
 
                 <div id="selectedItemPreview" class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] space-y-2 text-sm font-mono">
@@ -157,17 +157,17 @@
                 </div>
 
                 <div class="space-y-2 text-xs font-mono">
-                    <label class="text-[#4c4842] font-semibold">Datacenter Freight Destination:</label>
+                    <label class="text-[#4c4842] font-semibold">Destination Datacenter Lane:</label>
                     <select id="datacenterSelector" class="w-full bg-white border border-[#ded8ca] text-[#141312] rounded-xl p-3 text-xs focus:ring-2 focus:ring-[#1c5b48] focus:outline-none">
-                        <option value="Lane 01 • Equinix DC11, Ashburn VA (Bay 14)">Lane 01 &bull; Equinix DC11, Ashburn VA (US-East)</option>
-                        <option value="Lane 02 • Digital Realty, San Jose CA (Rack 8)">Lane 02 &bull; Digital Realty, San Jose CA (US-West)</option>
-                        <option value="Lane 03 • Interxion FRA1, Frankfurt (Cage 3)">Lane 03 &bull; Interxion FRA1, Frankfurt (EU-Central)</option>
-                        <option value="Lane 04 • NTT Com TYO4, Tokyo (Pod 02)">Lane 04 &bull; NTT Com TYO4, Tokyo (AP-East)</option>
+                        <option value="Equinix DC11, Ashburn VA (US-East)">Equinix DC11, Ashburn VA (US-East)</option>
+                        <option value="Digital Realty, San Jose CA (US-West)">Digital Realty, San Jose CA (US-West)</option>
+                        <option value="Interxion FRA1, Frankfurt (EU-Central)">Interxion FRA1, Frankfurt (EU-Central)</option>
+                        <option value="NTT Com TYO4, Tokyo (AP-East)">NTT Com TYO4, Tokyo (AP-East)</option>
                     </select>
                 </div>
 
                 <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-[#ded8ca]">
-                    <span class="text-[#4c4842] font-semibold">Hardware Allocation Units:</span>
+                    <span class="text-[#4c4842] font-semibold">Allocation Quantity:</span>
                     <div class="flex items-center space-x-2">
                         <button onclick="adjustQuantity(-1)" class="h-8 w-8 rounded-lg border border-[#ded8ca] bg-white hover:bg-[#efebe1] font-bold text-sm text-[#141312] transition">-</button>
                         <span id="orderQuantityDisplay" class="w-8 text-center font-bold text-base text-[#141312]">1</span>
@@ -177,12 +177,12 @@
 
                 <div class="pt-4 border-t border-[#ded8ca] flex items-center justify-between">
                     <div>
-                        <div class="text-[11px] text-[#78746c] uppercase font-mono">Total Allocation Value</div>
+                        <div class="text-[11px] text-[#78746c] uppercase font-mono">Total Order Value</div>
                         <div id="totalOrderPrice" class="text-2xl font-extrabold text-[#1c5b48] font-mono">$31,500.00</div>
                     </div>
 
                     <button id="triggerOrderBtn" class="btn-havenline-accent text-sm">
-                        Authorize Freight &rarr;
+                        Execute Distributed Order &rarr;
                     </button>
                 </div>
             </div>
@@ -192,7 +192,7 @@
         <section class="card-havenline p-8 space-y-4">
             <div class="flex items-center justify-between border-b border-[#ded8ca] pb-4">
                 <div>
-                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Dispatched Waybill Manifest</h3>
+                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Auditable Order Ledger & Event Log</h3>
                     <p class="text-xs text-[#78746c] font-mono mt-1">Real-time ledger of completed and compensated orders stored in Cloudflare D1.</p>
                 </div>
                 <span id="orderCountBadge" class="text-xs font-mono text-[#78746c]">Loading...</span>
@@ -208,8 +208,8 @@
     <!-- Footer -->
     <footer class="border-t border-[#ded8ca] bg-[#efebe1] py-10 text-center text-sm font-mono text-[#78746c] mt-12">
         <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>Havenline Logistics &bull; Spring Boot 3, Kafka 7.5 Kraft & Cloudflare D1</div>
-            <div class="text-[#1c5b48] font-bold">Engineered by Shreeharsha N L &bull; shreeharsha.online</div>
+            <div>Nexus Microservices &bull; Spring Boot 3, Apache Kafka 7.5 Kraft & Cloudflare D1</div>
+            <div class="text-[#1c5b48] font-bold">Engineered by Shreeharsha N L &bull; orders.shreeharsha.online</div>
         </div>
     </footer>
 
