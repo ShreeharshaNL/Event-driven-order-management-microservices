@@ -1,0 +1,26 @@
+{
+  "name": "order-management-microservices",
+  "main": "worker/index.js",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "order-microservices-db",
+      "database_id": "85b17950-4899-4066-af20-4554f43759b3"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "orders.shreeharsha.online",
+      "custom_domain": true
+    }
+  ]
+}

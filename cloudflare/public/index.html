@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event-Driven Order Management Microservices | Shreeharsha N L</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+                        kafka: '#ff6600',
+                        spring: '#6db33f'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+    <!-- Navbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-amber-500 via-orange-600 to-red-600 flex items-center justify-center font-bold text-white shadow-lg shadow-orange-500/20">
+                    <i class="fa-solid fa-network-wired text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-white">EventFlow Microservices</span>
+                    <span class="ml-2 text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-mono">Live System</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://github.com/ShreeharshaNL/Event-driven-order-management-microservices" target="_blank" class="text-xs flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                    <i class="fa-brands fa-github text-sm"></i>
+                    <span>View Repository</span>
+                </a>
+                <div class="text-xs text-slate-400 border-l border-slate-800 pl-4 hidden sm:block">
+                    Architect: <span class="text-slate-200 font-semibold">Shreeharsha N L</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 py-8 space-y-8">
+        <!-- Hero & Architecture Topology -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <div class="flex items-center space-x-2 text-xs font-mono text-orange-400 mb-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>APACHE KAFKA + SPRING BOOT 3 + POSTGRESQL + DOCKER</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Event-Driven Order Management Microservices</h1>
+                    <p class="text-slate-400 text-sm mt-2 max-w-2xl">
+                        Asynchronous Saga orchestration across decoupled services: Order, Inventory, Payment, and Notification. Guaranteed idempotency, retry policies, and zero-loss distributed event streaming.
+                    </p>
+                </div>
+                <!-- Service health badges -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+                    <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+                        <div class="text-slate-400">Order Service</div>
+                        <div class="text-emerald-400 font-bold flex items-center mt-1"><span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span>:8081 UP</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+                        <div class="text-slate-400">Inventory Service</div>
+                        <div class="text-emerald-400 font-bold flex items-center mt-1"><span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span>:8082 UP</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+                        <div class="text-slate-400">Payment Service</div>
+                        <div class="text-emerald-400 font-bold flex items-center mt-1"><span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse mr-1.5"></span>:8083 UP</div>
+                    </div>
+                    <div class="bg-slate-800/80 p-2.5 rounded-xl border border-slate-700/60">
+                        <div class="text-slate-400">Kafka Broker</div>
+                        <div class="text-orange-400 font-bold flex items-center mt-1"><span class="h-2 w-2 rounded-full bg-orange-400 mr-1.5"></span>:9092 ONLINE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saga Architecture diagram -->
+            <div class="mt-6 pt-6 border-t border-slate-800/80">
+                <div class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-3 flex items-center justify-between">
+                    <span>Live Event Choreography Pipeline</span>
+                    <span class="text-slate-500 font-mono text-[11px]">Idempotent Consumer Pattern Active</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-center">
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-blue-500/30 flex flex-col items-center">
+                        <div class="h-8 w-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center mb-1 text-sm"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <span class="font-semibold text-xs text-white">1. Order Placement</span>
+                        <span class="text-[11px] text-slate-400 mt-0.5">Topic: orders.events</span>
+                    </div>
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-emerald-500/30 flex flex-col items-center">
+                        <div class="h-8 w-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-1 text-sm"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <span class="font-semibold text-xs text-white">2. Inventory Reserved</span>
+                        <span class="text-[11px] text-slate-400 mt-0.5">Topic: inventory.events</span>
+                    </div>
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-purple-500/30 flex flex-col items-center">
+                        <div class="h-8 w-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center mb-1 text-sm"><i class="fa-solid fa-credit-card"></i></div>
+                        <span class="font-semibold text-xs text-white">3. Payment Executed</span>
+                        <span class="text-[11px] text-slate-400 mt-0.5">Topic: payments.events</span>
+                    </div>
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-amber-500/30 flex flex-col items-center">
+                        <div class="h-8 w-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center mb-1 text-sm"><i class="fa-solid fa-bell"></i></div>
+                        <span class="font-semibold text-xs text-white">4. Notification Dispatched</span>
+                        <span class="text-[11px] text-slate-400 mt-0.5">Topic: notifications.events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storefront & Order Placement Sandbox -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left: Live Inventory Storefront -->
+            <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center">
+                            <i class="fa-solid fa-store text-orange-500 mr-2"></i>
+                            Live Storefront & Catalog
+                        </h2>
+                        <p class="text-xs text-slate-400">Select items to trigger real-time microservices event chain</p>
+                    </div>
+                    <button id="refreshInventoryBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition flex items-center space-x-1">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Sync</span>
+                    </button>
+                </div>
+
+                <div id="catalogList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Populated dynamically via JS -->
+                    <div class="text-center py-8 text-slate-500 col-span-2">Loading catalog from D1 database...</div>
+                </div>
+
+                <!-- Simulation Settings -->
+                <div class="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="checkbox" id="chaosToggle" class="rounded bg-slate-800 border-slate-700 text-red-500 focus:ring-0">
+                        <span class="text-red-400 font-semibold"><i class="fa-solid fa-skull-crossbones mr-1"></i> Simulate Chaos Failure (Inventory Fail)</span>
+                    </label>
+                    <button id="placeOrderBtn" class="bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2">
+                        <i class="fa-solid fa-cart-arrow-down"></i>
+                        <span>Place Order & Trigger Saga</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Live Saga Event Execution Log -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4 flex flex-col">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-white flex items-center">
+                        <i class="fa-solid fa-timeline text-blue-400 mr-2"></i>
+                        Saga Execution Trace
+                    </h2>
+                    <span id="sagaStatusBadge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Idle</span>
+                </div>
+
+                <div id="sagaTraceContainer" class="flex-1 bg-slate-950 rounded-xl p-4 border border-slate-800/80 font-mono text-xs space-y-2 overflow-y-auto max-h-[380px]">
+                    <div class="text-slate-500 text-center py-12">Submit an order to view the step-by-step Kafka event stream execution.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-Time Kafka Event Stream Table -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-white flex items-center">
+                        <i class="fa-solid fa-layer-group text-orange-400 mr-2"></i>
+                        Kafka Event Bus Stream (D1 Log)
+                    </h2>
+                    <p class="text-xs text-slate-400">Raw immutable event log showing partition, offset, idempotency key, and status</p>
+                </div>
+                <button id="refreshEventsBtn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+                    <i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh Stream
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs font-mono">
+                    <thead class="bg-slate-950 text-slate-400 uppercase tracking-wider text-[11px] border-b border-slate-800">
+                        <tr>
+                            <th class="py-3 px-4">Topic</th>
+                            <th class="py-3 px-4">Event Type</th>
+                            <th class="py-3 px-4">Partition / Offset</th>
+                            <th class="py-3 px-4">Aggregate ID</th>
+                            <th class="py-3 px-4">Idempotency Key</th>
+                            <th class="py-3 px-4">Payload</th>
+                            <th class="py-3 px-4">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventsTableBody" class="divide-y divide-slate-800/60">
+                        <tr><td colspan="7" class="py-6 text-center text-slate-500">Loading Kafka event stream...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Orders & Notifications -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Orders -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <h3 class="text-md font-bold text-white flex items-center">
+                    <i class="fa-solid fa-clipboard-list text-emerald-400 mr-2"></i>
+                    Recent Orders (orders_db)
+                </h3>
+                <div id="ordersList" class="space-y-2 max-h-[300px] overflow-y-auto">
+                    <div class="text-center py-6 text-slate-500 text-xs">No orders placed yet.</div>
+                </div>
+            </div>
+
+            <!-- Dispatched Notifications -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                <h3 class="text-md font-bold text-white flex items-center">
+                    <i class="fa-solid fa-envelope text-amber-400 mr-2"></i>
+                    Dispatched Notifications (notification_db)
+                </h3>
+                <div id="notificationsList" class="space-y-2 max-h-[300px] overflow-y-auto">
+                    <div class="text-center py-6 text-slate-500 text-xs">No notifications yet.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 py-6 text-center text-xs text-slate-500">
+        <p>Built by <strong>Shreeharsha N L</strong> &bull; Spring Boot &bull; Apache Kafka &bull; Cloudflare D1 &bull; Docker</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

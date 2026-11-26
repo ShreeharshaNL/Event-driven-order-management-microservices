@@ -1,0 +1,13 @@
+{
+  "name": "order-management-microservices",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "order-microservices-db",
+      "database_id": "85b17950-4899-4066-af20-4554f43759b3"
+    }
+  ]
+}
