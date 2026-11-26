@@ -1,84 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-    --bg-dark: #060d19;
-    --surface-card: #0c1527;
-    --surface-elevated: #111e38;
-    --cyan-glow: #00f0ff;
-    --sky-accent: #38bdf8;
-    --border-cyan: rgba(56, 189, 248, 0.2);
+    --color-canvas: #f6f3ec;
+    --color-surface: #efebe1;
+    --color-surface-strong: #e5dfd2;
+    --color-ink: #141312;
+    --color-body: #4c4842;
+    --color-muted: #6e6a62;
+    --color-line: #ded8ca;
+    --color-line-strong: #c2baa8;
+    --color-accent: #1c5b48;
+    --color-accent-deep: #15463a;
+    --color-accent-soft: #e4ede7;
+    --color-warning: #8a5008;
+    --color-error: #a5331f;
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-dark);
-    background-image: 
-        radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16) 0%, transparent 55%),
-        radial-gradient(circle at 100% 30%, rgba(14, 165, 233, 0.10) 0%, transparent 40%),
-        linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+    font-family: 'Instrument Serif', Georgia, serif;
 }
 
 .font-mono {
     font-family: 'JetBrains Mono', monospace;
 }
 
-/* 21st.dev Spotlight Card */
-.spotlight-card {
-    position: relative;
-    background: #0c1527;
-    border: 1px solid rgba(56, 189, 248, 0.16);
-    border-radius: 0.85rem;
-    overflow: hidden;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+/* Havenline Hairline Borders */
+.border-line {
+    border-color: var(--color-line);
+}
+.border-line-strong {
+    border-color: var(--color-line-strong);
 }
 
-.spotlight-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(450px circle at var(--mouse-x, -500px) var(--mouse-y, -500px), rgba(0, 240, 255, 0.14), transparent 75%);
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+/* Havenline Card & Elevation */
+.card-havenline {
+    background-color: #ffffff;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(20, 19, 18, 0.04);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.spotlight-card:hover::before {
-    opacity: 1;
+.card-havenline:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: 0 4px 12px rgba(20, 19, 18, 0.06);
+    transform: translateY(-1px);
 }
 
-.spotlight-card:hover {
-    border-color: rgba(56, 189, 248, 0.45);
-    box-shadow: 0 10px 30px -10px rgba(0, 240, 255, 0.18);
-    transform: translateY(-2px);
+/* Primary Button (Cypress Green) */
+.btn-accent {
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+.btn-accent:hover {
+    background-color: var(--color-accent-deep);
+}
+.btn-accent:active {
+    transform: scale(0.98);
 }
 
-/* 21st.dev Shine Border effect */
-.shine-border {
-    position: relative;
-    border: 1px solid transparent;
-    border-radius: 0.85rem;
-    background: linear-gradient(#0c1527, #0c1527) padding-box,
-                linear-gradient(135deg, rgba(0, 240, 255, 0.85), rgba(14, 165, 233, 0.25), rgba(0, 240, 255, 0.85)) border-box;
-    box-shadow: 0 0 25px -5px rgba(0, 240, 255, 0.25);
+/* Tactile Tag */
+.tag-havenline {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    color: var(--color-body);
 }
 
-/* 21st.dev Marquee animation */
-@keyframes marquee {
-    0% { transform: translateX(0%); }
-    100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-    display: flex;
-    width: max-content;
-    animation: marquee 35s linear infinite;
-}
-
-.animate-marquee:hover {
-    animation-play-state: paused;
+.tag-accent {
+    background-color: var(--color-accent-soft);
+    border: 1px solid rgba(28, 91, 72, 0.25);
+    color: var(--color-accent);
 }
 
 /* Custom Scrollbar */
@@ -87,24 +94,12 @@ body {
     height: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #060d19;
+    background: var(--color-canvas);
 }
 ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: var(--color-line-strong);
     border-radius: 3px;
-    border: 1px solid rgba(56, 189, 248, 0.2);
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #0284c7;
-}
-
-/* Pulse beacon */
-@keyframes beacon {
-    0% { transform: scale(1); opacity: 0.9; }
-    50% { transform: scale(1.6); opacity: 0; }
-    100% { transform: scale(1); opacity: 0; }
-}
-
-.pulse-beacon {
-    animation: beacon 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    background: var(--color-muted);
 }
