@@ -124,3 +124,16 @@ Content-Type: application/json
   "createdAt": "2026-11-26T22:50:00"
 }
 ```
+
+## Order timeline
+
+An order card opens the recorded event sequence for that order. Entries include event type, stored status, and timestamp. Orders without matching event rows show an empty state.
+
+| Request | Result |
+| --- | --- |
+| `GET /api/orders/:id/timeline?offset=0` | Up to eight events ordered by creation time, then row ID. |
+| Next page | Pass the previous `nextOffset` as `offset`. The last page returns `nextOffset: null`. |
+| Invalid offset | HTTP 400. |
+| Unknown order ID | HTTP 404. |
+
+D1 uses `idx_timeline_order(aggregate_id, created_at)` for the lookup. Apply the migration with `npx wrangler d1 migrations apply order-microservices-db --remote`. Event naming follows the lifecycle distinctions in the [Medusa events reference](https://docs.medusajs.com/resources/events-reference).

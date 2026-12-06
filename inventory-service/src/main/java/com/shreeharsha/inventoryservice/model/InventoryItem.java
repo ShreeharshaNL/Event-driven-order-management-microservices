@@ -4,23 +4,32 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 @Entity
-@Table(name = "inventory_items")
+@Table(name = "inventory")
 public class InventoryItem {
     @Id
     private String itemId;
     private String name;
+    @Column(unique = true, nullable = false)
     private String sku;
+    @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
+    @Column(nullable = false)
     private Integer availableStock;
+    @Column(nullable = false)
     private Integer reservedStock = 0;
 
+    @Version
+    private Long version;
+
     public InventoryItem() {}
+
     public InventoryItem(String itemId, String name, String sku, BigDecimal price, Integer availableStock) {
         this.itemId = itemId;
         this.name = name;
         this.sku = sku;
         this.price = price;
         this.availableStock = availableStock;
+        this.reservedStock = 0;
     }
 
     public String getItemId() { return itemId; }
@@ -35,4 +44,5 @@ public class InventoryItem {
     public void setAvailableStock(Integer availableStock) { this.availableStock = availableStock; }
     public Integer getReservedStock() { return reservedStock; }
     public void setReservedStock(Integer reservedStock) { this.reservedStock = reservedStock; }
+    public Long getVersion() { return version; }
 }

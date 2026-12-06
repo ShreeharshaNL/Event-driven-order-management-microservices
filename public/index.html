@@ -4,215 +4,247 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nexus // Event-Driven Order Management Microservices</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="utilities.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased text-[#141312] bg-[#f6f3ec] selection:bg-[#1c5b48]/20 selection:text-[#1c5b48]">
-    
-    <!-- Top Navigation (Havenline Minimalist Style) -->
-    <header class="border-b border-[#ded8ca] bg-[#f6f3ec]/90 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <a href="/" class="flex items-center space-x-3 text-[#141312]">
-                <span class="h-8 w-8 rounded-lg border border-[#141312] bg-[#141312] text-[#f6f3ec] flex items-center justify-center font-bold text-sm tracking-tighter">
-                    NX
-                </span>
-                <span class="font-serif-display text-2xl font-bold tracking-tight">Nexus</span>
-                <span class="text-xs font-mono text-[#78746c] pl-1 hidden sm:inline">/ Microservices Mesh</span>
-            </a>
+<header class="mast">
+    <nav class="flex-wrap">
+        <a class="brand" href="/">Nexus</a>
+        <span>Queue-backed saga console</span>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span id="authStatusBadge" class="px-2.5 py-1 rounded-full bg-[#efebe1] border border-[#ded8ca] text-[#4c4842]">Guest (Public Showcase)</span>
+            <button id="demoLoginBtn" type="button" class="px-3 py-1.5 rounded-full bg-[#1c5b48] text-white font-bold hover:opacity-90 transition cursor-pointer">Demo Session</button>
+            <button id="openAuthModalBtn" type="button" class="px-3 py-1.5 rounded-full border border-[#ded8ca] bg-white hover:bg-[#efebe1] text-[#141312] transition cursor-pointer">Sign In</button>
+            <button id="logoutBtn" type="button" class="hidden px-3 py-1.5 rounded-full border border-red-200 bg-red-50 text-red-700 cursor-pointer">Sign Out</button>
+            <a href="https://github.com/ShreeharshaNL/Event-driven-order-management-microservices" class="underline">GitHub</a>
+        </div>
+    </nav>
+</header>
 
-            <div class="flex items-center space-x-4">
-                <div class="hidden md:flex items-center space-x-2 text-xs font-mono text-[#4c4842]">
-                    <span class="h-2 w-2 rounded-full bg-[#1c5b48]"></span>
-                    <span>Cluster Status:</span>
-                    <strong class="text-[#1c5b48]">Kafka 7.5 Online</strong>
+<main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 space-y-12">
+
+    <section id="hero" class="workspace-head">
+        <div>
+            <h1>Equipment orders</h1>
+            <p>Submit isolated orders backed by a Transactional Outbox, Cloudflare Queues async event consumers (Kafka + PostgreSQL in the local Java stack), atomic conditional inventory locks, compensating stock rollbacks, and an explicitly simulated <strong>MOCK_PAYMENT_GATEWAY</strong>. No real money is processed.</p>
+        </div>
+        <a href="#catalog">Choose equipment &darr;</a>
+    </section>
+
+    <!-- Catalog & Order Terminal -->
+    <section id="catalog" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-6">
+            <div class="border-b border-[#ded8ca] pb-3 flex items-end justify-between">
+                <div>
+                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Choose equipment</h2>
+                    <p class="text-sm text-[#78746c] mt-1">Server validates canonical prices &amp; stock atomically in SQL (`CHECK (stock >= 0)`).</p>
+                </div>
+                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#efebe1] border border-[#ded8ca] text-[#1c5b48]">1 USD = ₹85 Demo Display</span>
+            </div>
+
+            <div id="catalogList" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="lg:col-span-5 card-havenline p-6 sm:p-8 space-y-5 sticky top-8">
+            <div class="border-b border-[#ded8ca] pb-3">
+                <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Order &amp; Failure Simulator</h3>
+                <p class="text-xs text-[#78746c] font-mono mt-1">Uses `MOCK_PAYMENT_GATEWAY` — simulated transactions only.</p>
+            </div>
+
+            <div id="selectedItemPreview" class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] space-y-2 text-sm font-mono"></div>
+
+            <div class="space-y-2 text-xs font-mono">
+                <label for="datacenterSelector" class="text-[#4c4842] font-semibold">Delivery location</label>
+                <select id="datacenterSelector" class="w-full bg-white border border-[#ded8ca] text-[#141312] rounded-xl p-3 text-xs focus:ring-2 focus:ring-[#1c5b48] focus:outline-none">
+                    <option value="Bengaluru Office">Bengaluru Office</option>
+                    <option value="Mumbai Warehouse">Mumbai Warehouse</option>
+                    <option value="Hyderabad Tech Hub">Hyderabad Tech Hub</option>
+                    <option value="Delhi Distribution Center">Delhi Distribution Center</option>
+                </select>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-mono pt-2 border-t border-[#ded8ca]">
+                <span class="text-[#4c4842] font-semibold">Quantity</span>
+                <div class="flex items-center space-x-2">
+                    <button type="button" onclick="adjustQuantity(-1)" class="h-8 w-8 rounded-lg border border-[#ded8ca] bg-white hover:bg-[#efebe1] font-bold text-sm text-[#141312] transition">-</button>
+                    <span id="orderQuantityDisplay" class="w-8 text-center font-bold text-base text-[#141312]">1</span>
+                    <button type="button" onclick="adjustQuantity(1)" class="h-8 w-8 rounded-lg border border-[#ded8ca] bg-white hover:bg-[#efebe1] font-bold text-sm text-[#141312] transition">+</button>
+                </div>
+            </div>
+
+            <div class="space-y-2 text-xs font-mono pt-2 border-t border-[#ded8ca]">
+                <div class="flex items-center justify-between">
+                    <label for="idempotencyKeyInput" class="text-[#4c4842] font-semibold">Client Idempotency-Key</label>
+                    <button id="refreshIdemKeyBtn" type="button" class="text-[#1c5b48] underline cursor-pointer">New Key</button>
+                </div>
+                <input id="idempotencyKeyInput" type="text" class="w-full bg-white border border-[#ded8ca] rounded-xl p-2.5 text-xs text-[#141312]" readonly>
+                <label class="flex items-center space-x-2 text-[11px] text-[#78746c] cursor-pointer">
+                    <input type="checkbox" id="keepIdemKeyToggle" class="accent-[#1c5b48]">
+                    <span>Keep key after submit to test idempotent replay (`200 OK`)</span>
+                </label>
+            </div>
+
+            <div class="space-y-2 text-xs font-mono pt-2 border-t border-[#ded8ca]">
+                <label for="failureModeSelect" class="text-[#4c4842] font-semibold">Distributed Failure Simulator</label>
+                <select id="failureModeSelect" class="w-full bg-white border border-[#ded8ca] text-[#141312] rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-[#1c5b48] focus:outline-none">
+                    <option value="NONE">NONE — Happy Path (Outbox &rarr; Queues &rarr; Mock Payment &rarr; Done)</option>
+                    <option value="PAYMENT_FAIL">PAYMENT_FAIL — Mock Gateway Decline + Inventory Compensation</option>
+                    <option value="INVENTORY_FAIL">INVENTORY_FAIL — Simulate Inventory Reservation Failure</option>
+                    <option value="DUPLICATE_EVENT">DUPLICATE_EVENT — Deliver Identical Event Twice (Dedup Test)</option>
+                    <option value="DELAYED_EVENT">DELAYED_EVENT — Delayed Queue Delivery (+4s delaySeconds)</option>
+                    <option value="POISON_DLQ">POISON_DLQ — Crash Consumer &rarr; Backoff Retries &rarr; DLQ</option>
+                    <option value="OUTBOX_CRASH">OUTBOX_CRASH — Crash Before Queue Publish (Test Outbox Relay)</option>
+                </select>
+                <input type="checkbox" id="chaosToggle" class="hidden" aria-hidden="true">
+            </div>
+
+            <div class="pt-4 border-t border-[#ded8ca] flex items-center justify-between">
+                <div>
+                    <div class="text-[11px] text-[#78746c] uppercase font-mono">Total Order Value</div>
+                    <div id="totalOrderPrice" class="text-2xl font-extrabold text-[#1c5b48] font-mono">&mdash;</div>
                 </div>
 
-                <a href="https://github.com/ShreeharshaNL/Event-driven-order-management-microservices" target="_blank" class="px-4 py-2 rounded-full border border-[#ded8ca] bg-white hover:border-[#c2baa8] text-xs font-mono text-[#141312] font-semibold transition shadow-sm">
-                    GitHub Repo
-                </a>
+                <button disabled id="triggerOrderBtn" class="btn-havenline-accent text-sm cursor-pointer">
+                    Place async order &rarr;
+                </button>
             </div>
         </div>
-    </header>
+    </section>
 
-    <!-- Main Container -->
-    <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-10 space-y-16">
-        
-        <!-- Spacious Hero Section with Big Typography -->
-        <section class="space-y-8">
-            <div class="space-y-4 max-w-4xl">
-                <span class="px-3.5 py-1 rounded-full text-xs font-bold font-mono tracking-wider bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca] uppercase">
-                    SPRING BOOT 3 &bull; APACHE KAFKA 7.5 KRAFT &bull; CHOREOGRAPHED SAGAS
-                </span>
-                <h1 class="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.06] tracking-tight text-[#141312]">
-                    Distributed order fulfillment <em class="italic text-[#1c5b48]">via event choreography.</em>
-                </h1>
-                <p class="text-xl text-[#4c4842] leading-relaxed max-w-2xl font-normal">
-                    Asynchronous microservices orchestrating enterprise compute procurement across distributed availability zones with non-blocking Kafka consumer groups, cryptographic idempotency keys, and automated Saga compensation rollbacks.
-                </p>
+    <!-- Live Async Queue Pipeline -->
+    <section class="card-havenline p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ded8ca] pb-4">
+            <div>
+                <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Asynchronous Queue Saga</h2>
+                <p class="text-sm text-[#78746c] mt-1">Genuine multi-stage Cloudflare Queues execution polled live from D1 (`POST /api/orders` returns `202 Accepted`).</p>
             </div>
-
-            <!-- Big Stats Row (Unclustered) -->
-            <div class="flex flex-wrap items-center gap-12 pt-2 border-t border-[#ded8ca]">
-                <div>
-                    <div class="text-4xl font-extrabold text-[#141312]">3.8<span class="text-[#1c5b48]">ms</span></div>
-                    <div class="text-[11px] font-bold text-[#78746c] uppercase tracking-widest mt-1 font-mono">P99 ACK LATENCY</div>
-                </div>
-
-                <div class="h-10 w-px bg-[#ded8ca] hidden sm:block"></div>
-
-                <div>
-                    <div class="text-4xl font-extrabold text-[#141312]">100<span class="text-[#1c5b48]">%</span></div>
-                    <div class="text-[11px] font-bold text-[#78746c] uppercase tracking-widest mt-1 font-mono">IDEMPOTENCY GUARANTEE</div>
-                </div>
-
-                <div class="h-10 w-px bg-[#ded8ca] hidden sm:block"></div>
-
-                <div>
-                    <div class="text-4xl font-extrabold text-[#141312]">4</div>
-                    <div class="text-[11px] font-bold text-[#78746c] uppercase tracking-widest mt-1 font-mono">SPRING BOOT MICROSERVICES</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Saga Choreography Pipeline -->
-        <section class="card-havenline p-8 sm:p-10 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ded8ca] pb-5">
-                <div>
-                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Distributed Saga Execution Flow</h2>
-                    <p class="text-sm text-[#78746c] mt-1">Real-time non-blocking Kafka event handshakes across microservices.</p>
-                </div>
-
-                <div class="flex items-center space-x-4">
-                    <label class="flex items-center space-x-2 cursor-pointer bg-[#efebe1] px-4 py-2 rounded-full border border-[#ded8ca]">
-                        <input type="checkbox" id="chaosToggle" class="accent-[#1c5b48] cursor-pointer">
-                        <span class="text-xs font-mono text-[#4c4842] font-semibold">Simulate Payment Failure (Trigger Compensation)</span>
-                    </label>
-
-                    <span id="sagaStatusBadge" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca]">
-                        STANDBY
-                    </span>
-                </div>
-            </div>
-
-            <!-- Pipeline 4 Stages -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div id="sagaNode1" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
-                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 01 &bull; order-service</div>
-                    <div class="font-bold text-base text-[#141312]">Order Submitted</div>
-                    <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">orders.created</span></div>
-                    <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node1Status">Ready</div>
-                </div>
-
-                <div id="sagaNode2" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
-                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 02 &bull; inventory-service</div>
-                    <div class="font-bold text-base text-[#141312]">Inventory Reserved</div>
-                    <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">inventory.reserved</span></div>
-                    <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node2Status">Ready</div>
-                </div>
-
-                <div id="sagaNode3" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
-                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 03 &bull; payment-service</div>
-                    <div class="font-bold text-base text-[#141312]">Payment Authorized</div>
-                    <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">payments.settled</span></div>
-                    <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node3Status">Ready</div>
-                </div>
-
-                <div id="sagaNode4" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
-                    <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 04 &bull; notification-service</div>
-                    <div class="font-bold text-base text-[#141312]">Order Dispatched</div>
-                    <div class="text-xs text-[#78746c] font-mono">Topic: <span class="text-[#141312]">notifications.dispatched</span></div>
-                    <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node4Status">Ready</div>
-                </div>
-            </div>
-
-            <div class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] font-mono text-xs text-[#4c4842] max-h-32 overflow-y-auto" id="sagaTraceContainer">
-                <div>[0ms] Select hardware cargo below and click "Execute Distributed Order".</div>
-            </div>
-        </section>
-
-        <!-- Hardware Catalog & Order Form (Zero Hardcoded Data, Loaded from D1) -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Left 7 cols: Available Hardware (Dynamic from /api/inventory) -->
-            <div class="lg:col-span-7 space-y-6">
-                <div class="border-b border-[#ded8ca] pb-3">
-                    <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Enterprise Compute Catalog</h2>
-                    <p class="text-sm text-[#78746c] mt-1">Enterprise accelerators, compute nodes, and fabric switches allocated from Cloudflare D1 inventory.</p>
-                </div>
-
-                <div id="catalogList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Loaded dynamically from D1 -->
-                </div>
-            </div>
-
-            <!-- Right 5 cols: Order Placement Terminal -->
-            <div class="lg:col-span-5 card-havenline p-6 sm:p-8 space-y-6 sticky top-28">
-                <div class="border-b border-[#ded8ca] pb-4">
-                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Order Placement & Orchestrator</h3>
-                    <p class="text-xs text-[#78746c] font-mono mt-1">Kafka Outbox event publication with cryptographic idempotency key.</p>
-                </div>
-
-                <div id="selectedItemPreview" class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] space-y-2 text-sm font-mono">
-                    <!-- Selected item preview -->
-                </div>
-
-                <div class="space-y-2 text-xs font-mono">
-                    <label class="text-[#4c4842] font-semibold">Destination Datacenter Lane:</label>
-                    <select id="datacenterSelector" class="w-full bg-white border border-[#ded8ca] text-[#141312] rounded-xl p-3 text-xs focus:ring-2 focus:ring-[#1c5b48] focus:outline-none">
-                        <option value="Equinix DC11, Ashburn VA (US-East)">Equinix DC11, Ashburn VA (US-East)</option>
-                        <option value="Digital Realty, San Jose CA (US-West)">Digital Realty, San Jose CA (US-West)</option>
-                        <option value="Interxion FRA1, Frankfurt (EU-Central)">Interxion FRA1, Frankfurt (EU-Central)</option>
-                        <option value="NTT Com TYO4, Tokyo (AP-East)">NTT Com TYO4, Tokyo (AP-East)</option>
-                    </select>
-                </div>
-
-                <div class="flex items-center justify-between text-xs font-mono pt-3 border-t border-[#ded8ca]">
-                    <span class="text-[#4c4842] font-semibold">Allocation Quantity:</span>
-                    <div class="flex items-center space-x-2">
-                        <button onclick="adjustQuantity(-1)" class="h-8 w-8 rounded-lg border border-[#ded8ca] bg-white hover:bg-[#efebe1] font-bold text-sm text-[#141312] transition">-</button>
-                        <span id="orderQuantityDisplay" class="w-8 text-center font-bold text-base text-[#141312]">1</span>
-                        <button onclick="adjustQuantity(1)" class="h-8 w-8 rounded-lg border border-[#ded8ca] bg-white hover:bg-[#efebe1] font-bold text-sm text-[#141312] transition">+</button>
-                    </div>
-                </div>
-
-                <div class="pt-4 border-t border-[#ded8ca] flex items-center justify-between">
-                    <div>
-                        <div class="text-[11px] text-[#78746c] uppercase font-mono">Total Order Value</div>
-                        <div id="totalOrderPrice" class="text-2xl font-extrabold text-[#1c5b48] font-mono">$31,500.00</div>
-                    </div>
-
-                    <button id="triggerOrderBtn" class="btn-havenline-accent text-sm">
-                        Execute Distributed Order &rarr;
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Live Orders Manifest Section (Dynamic from D1) -->
-        <section class="card-havenline p-8 space-y-4">
-            <div class="flex items-center justify-between border-b border-[#ded8ca] pb-4">
-                <div>
-                    <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Auditable Order Ledger & Event Log</h3>
-                    <p class="text-xs text-[#78746c] font-mono mt-1">Real-time ledger of completed and compensated orders stored in Cloudflare D1.</p>
-                </div>
-                <span id="orderCountBadge" class="text-xs font-mono text-[#78746c]">Loading...</span>
-            </div>
-
-            <div id="ordersList" class="space-y-3 max-h-72 overflow-y-auto pr-2">
-                <!-- Dynamically loaded from D1 -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-[#ded8ca] bg-[#efebe1] py-10 text-center text-sm font-mono text-[#78746c] mt-12">
-        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>Nexus Microservices &bull; Spring Boot 3, Apache Kafka 7.5 Kraft & Cloudflare D1</div>
-            <div class="text-[#1c5b48] font-bold">Engineered by Shreeharsha N L &bull; orders.shreeharsha.online</div>
+            <span aria-live="polite" id="sagaStatusBadge" class="px-3.5 py-1.5 rounded-full text-xs font-mono font-bold bg-[#efebe1] text-[#1c5b48] border border-[#ded8ca]">
+                STANDBY
+            </span>
         </div>
-    </footer>
 
-    <script src="app.js"></script>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div id="sagaNode1" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
+                <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 01 &bull; gateway + outbox</div>
+                <div class="font-bold text-base text-[#141312]">Outbox Committed</div>
+                <div class="text-xs text-[#78746c] font-mono">Queue: <span class="text-[#141312]">nexus-orders-created</span></div>
+                <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node1Status">Ready</div>
+            </div>
+
+            <div id="sagaNode2" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
+                <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 02 &bull; inventory consumer</div>
+                <div class="font-bold text-base text-[#141312]">Atomic Stock Lock</div>
+                <div class="text-xs text-[#78746c] font-mono">Queue: <span class="text-[#141312]">nexus-inventory-events</span></div>
+                <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node2Status">Ready</div>
+            </div>
+
+            <div id="sagaNode3" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
+                <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 03 &bull; mock payment</div>
+                <div class="font-bold text-base text-[#141312]">MOCK_PAYMENT_GATEWAY</div>
+                <div class="text-xs text-[#78746c] font-mono">Queue: <span class="text-[#141312]">nexus-payment-events</span></div>
+                <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node3Status">Ready</div>
+            </div>
+
+            <div id="sagaNode4" class="p-5 rounded-xl border border-[#ded8ca] bg-[#efebe1]/40 space-y-2 transition-all">
+                <div class="text-xs font-mono font-bold text-[#1c5b48]">STAGE 04 &bull; finalize / compensate</div>
+                <div class="font-bold text-base text-[#141312]">Dispatch or Rollback</div>
+                <div class="text-xs text-[#78746c] font-mono">DLQ: <span class="text-[#141312]">nexus-saga-dlq</span></div>
+                <div class="pt-2 border-t border-[#ded8ca] text-xs font-mono text-[#78746c]" id="node4Status">Ready</div>
+            </div>
+        </div>
+
+        <div class="p-4 bg-[#efebe1] rounded-xl border border-[#ded8ca] font-mono text-xs text-[#4c4842] max-h-40 overflow-y-auto space-y-1" id="sagaTraceContainer">
+            <div>Waiting for an asynchronous order event trace…</div>
+        </div>
+    </section>
+
+    <!-- Live Observability & Dead-Letter Queue Dashboard -->
+    <section class="card-havenline p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#ded8ca] pb-4">
+            <div>
+                <h2 class="font-serif-display text-3xl font-bold text-[#141312]">Live Observability &amp; DLQ Recovery</h2>
+                <p class="text-sm text-[#78746c] mt-1">Real D1 queries over active order states, measured Queue stage latencies, compensations, outbox queue, and DLQ events.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button id="refreshObsBtn" type="button" class="px-3.5 py-1.5 rounded-full border border-[#ded8ca] bg-white hover:bg-[#efebe1] cursor-pointer">Refresh Metrics</button>
+                <button id="relayOutboxBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#1c5b48] text-white font-bold cursor-pointer">Relay Pending Outbox</button>
+            </div>
+        </div>
+
+        <div id="obsMetricsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono text-xs"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="space-y-3">
+                <h3 class="font-mono font-bold text-xs uppercase text-[#4c4842]">Dead-Letter Queue (`nexus-saga-dlq`)</h3>
+                <div id="dlqList" class="space-y-2 max-h-56 overflow-y-auto font-mono text-xs"></div>
+            </div>
+            <div class="space-y-3">
+                <h3 class="font-mono font-bold text-xs uppercase text-[#4c4842]">Recent Saga Traces (Real Measured Durations)</h3>
+                <div id="recentTracesList" class="space-y-1.5 max-h-56 overflow-y-auto font-mono text-[11px]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Orders Manifest -->
+    <section class="card-havenline p-8 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#ded8ca] pb-4">
+            <div>
+                <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Recent orders</h3>
+                <p class="text-xs text-[#78746c] font-mono mt-1">Review state-machine outcome, gateway label (`MOCK_PAYMENT_GATEWAY`), and click <em>View timeline</em>.</p>
+            </div>
+            <span id="orderCountBadge" class="text-xs font-mono text-[#78746c]">Loading...</span>
+        </div>
+
+        <div class="list-search">
+            <label for="listQuery">Find a recent order</label>
+            <input type="search" id="listQuery" placeholder="Order number, destination or status" aria-controls="ordersList">
+            <span id="matchCount" role="status"></span>
+        </div>
+        <div id="ordersList" class="space-y-3 max-h-80 overflow-y-auto pr-2"></div>
+    </section>
+
+</main>
+
+<!-- Auth Modal -->
+<dialog id="authModal" class="p-0 rounded-2xl border border-[#ded8ca] bg-[#f6f3ec] max-w-md w-full shadow-2xl">
+    <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-[#ded8ca] pb-3">
+            <h3 class="font-serif-display text-2xl font-bold text-[#141312]">Nexus Account</h3>
+            <button id="closeAuthModalBtn" type="button" class="text-xl font-mono px-2 cursor-pointer">&times;</button>
+        </div>
+        <form id="authForm" class="space-y-3 font-mono text-xs">
+            <div id="authNameWrap" class="hidden space-y-1">
+                <label for="authNameInput" class="font-semibold">Full Name</label>
+                <input id="authNameInput" type="text" placeholder="Alex Rivera" class="w-full bg-white border border-[#ded8ca] rounded-xl p-2.5">
+            </div>
+            <div class="space-y-1">
+                <label for="authEmailInput" class="font-semibold">Email</label>
+                <input id="authEmailInput" type="email" required placeholder="engineer@company.com" class="w-full bg-white border border-[#ded8ca] rounded-xl p-2.5">
+            </div>
+            <div class="space-y-1">
+                <label for="authPasswordInput" class="font-semibold">Password (min 8 chars)</label>
+                <input id="authPasswordInput" type="password" required minlength="8" class="w-full bg-white border border-[#ded8ca] rounded-xl p-2.5">
+            </div>
+            <p id="authErrorMsg" class="text-red-600 hidden"></p>
+            <div class="flex items-center justify-between pt-2">
+                <button id="toggleAuthModeBtn" type="button" class="text-[#1c5b48] underline cursor-pointer">Need an account? Register</button>
+                <button type="submit" class="btn-havenline-accent text-xs py-2 px-5 cursor-pointer">Continue</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<dialog id="recordDetail" aria-labelledby="recordName">
+    <header><div><p>Order timeline</p><h2 id="recordName"></h2></div><form method="dialog"><button autofocus>Close</button></form></header>
+    <p id="recordStatus" role="status"></p>
+    <ol id="recordEntries"></ol>
+    <button type="button" id="recordMore" hidden>Show more</button>
+</dialog>
+
+<footer class="credits">Nexus · Shreeharsha N L · Simulated Mock Payments Only</footer>
+
+<script src="app.js"></script>
+<script type="module" src="record-detail.js"></script>
 </body>
 </html>

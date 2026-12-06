@@ -1,0 +1,8 @@
+target/
+**/target/
+.wrangler/
+.dev.vars
+.env
+*.log
+.DS_Store
+__pycache__/

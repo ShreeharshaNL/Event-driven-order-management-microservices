@@ -16,11 +16,16 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Cache Maven packages
-        uses: actions/cache@v4
+          cache: maven
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
         with:
-          path: ~/.m2
-          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
-          restore-keys: ${{ runner.os }}-m2
-      - name: Run Docker Compose validation
-        run: docker compose config
+          node-version: '20'
+      - name: Run Java Unit, Concurrency & Testcontainers (Postgres + Kafka) Tests
+        env:
+          TESTCONTAINERS_RYUK_DISABLED: "true"
+        run: mvn -B test -Dtest="*Test,OrderSagaTestcontainersIT" -Dsurefire.failIfNoSpecifiedTests=false
+      - name: Run Cloudflare Edge Worker Unit Tests
+        run: node --test tests/test_worker.mjs
+      - name: Validate Docker Compose Stack
+        run: docker compose config -q

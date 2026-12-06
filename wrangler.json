@@ -17,6 +17,39 @@
       "database_id": "85b17950-4899-4066-af20-4554f43759b3"
     }
   ],
+  "queues": {
+    "producers": [
+      { "queue": "nexus-orders-created", "binding": "ORDERS_QUEUE" },
+      { "queue": "nexus-inventory-events", "binding": "INVENTORY_QUEUE" },
+      { "queue": "nexus-payment-events", "binding": "PAYMENT_QUEUE" },
+      { "queue": "nexus-saga-dlq", "binding": "SAGA_DLQ" }
+    ],
+    "consumers": [
+      {
+        "queue": "nexus-orders-created",
+        "max_batch_size": 1,
+        "max_retries": 2,
+        "dead_letter_queue": "nexus-saga-dlq"
+      },
+      {
+        "queue": "nexus-inventory-events",
+        "max_batch_size": 1,
+        "max_retries": 2,
+        "dead_letter_queue": "nexus-saga-dlq"
+      },
+      {
+        "queue": "nexus-payment-events",
+        "max_batch_size": 1,
+        "max_retries": 2,
+        "dead_letter_queue": "nexus-saga-dlq"
+      },
+      {
+        "queue": "nexus-saga-dlq",
+        "max_batch_size": 5,
+        "max_retries": 1
+      }
+    ]
+  },
   "routes": [
     {
       "pattern": "orders.shreeharsha.online",
